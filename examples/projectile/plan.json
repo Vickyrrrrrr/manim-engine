@@ -1,0 +1,80 @@
+{
+  "id": "projectile",
+  "title": "Projectile Motion — Ball Kicked at 60°",
+  "resolution": [1920, 1080],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray",
+    "green": "green",
+    "orange": "orange",
+    "red": "red"
+  },
+  "ledger": [
+    { "symbol": "v0", "meaning": "launch speed (given)", "rendered": "20 m/s" },
+    { "symbol": "theta", "meaning": "launch angle (given)", "rendered": "60°" },
+    { "symbol": "g", "meaning": "gravity (given)", "rendered": "10 m/s^2" },
+    { "symbol": "R", "meaning": "range (ANSWER 1)", "rendered": "v0^2 sin(2θ)/g = 34.64 m" },
+    { "symbol": "H", "meaning": "max height (ANSWER 2)", "rendered": "v0^2 sin^2(θ)/(2g) = 15 m" },
+    { "symbol": "T", "meaning": "time of flight", "rendered": "2 v0 sinθ / g = 3.46 s" }
+  ],
+  "checks": [
+    { "seg": "title", "at": 3.0, "type": "density", "min_fraction": 0.004, "note": "title text on screen" },
+    { "seg": "flight", "at": 6.2, "type": "centroid", "color": "blue", "expected": [1894, 877], "tol": 15, "note": "ball at landing point after flight" },
+    { "seg": "flight", "at": 5.8, "type": "count", "color": "orange", "min_count": 300, "note": "parabolic trajectory visible" },
+    { "seg": "answer", "at": 9.0, "type": "density", "min_fraction": 0.004, "note": "answer scene populated" }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        { "role": "heading", "text": "PROJECTILE MOTION", "size": 64 },
+        { "role": "sub", "text": "A ball is kicked with speed 20 m/s at 60°", "size": 34 },
+        { "role": "sub", "text": "above the horizontal.  (g = 10 m/s²)", "size": 34 }
+      ],
+      "expected_duration": 7.0
+    },
+    {
+      "id": "question",
+      "kind": "text",
+      "blocks": [
+        { "text": "A ball is kicked from the ground with speed 20 m/s\nat 60° above the horizontal.", "run_time": 1.6, "pause": 0.8 },
+        { "text": "How far away does it land?\nWhat is its maximum height?", "run_time": 1.6, "pause": 1.2 }
+      ],
+      "final_wait": 1.5,
+      "expected_duration": 7.0
+    },
+    {
+      "id": "flight",
+      "kind": "custom",
+      "module": "projectile_scene.py",
+      "class": "ProjectileScene",
+      "expected_duration": 10.0
+    },
+    {
+      "id": "kinematics",
+      "kind": "math",
+      "lines": [
+        { "latex": "R = \\frac{v_0^2 \\sin 2\\theta}{g} = \\frac{400 \\cdot \\sin 120^\\circ}{10} = 34.64\\ \\text{m}", "run_time": 1.0, "pause_after": 1.0 },
+        { "latex": "H = \\frac{v_0^2 \\sin^2\\theta}{2g} = \\frac{400 \\cdot \\frac{3}{4}}{20} = 15\\ \\text{m}", "run_time": 1.0, "pause_after": 1.0 }
+      ],
+      "top_buff": 1.2,
+      "final_wait": 1.0,
+      "expected_duration": 7.0
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "lines": [
+        { "latex": "R = \\frac{v_0^2 \\sin 2\\theta}{g}" },
+        { "latex": "H = \\frac{v_0^2 \\sin^2\\theta}{2g}" }
+      ],
+      "answer": { "latex": "R = 34.64\\ \\text{m}, \\quad H = 15\\ \\text{m}", "color": "yellow" },
+      "takeaway": "Range is maximum when the launch angle is 45°.",
+      "expected_duration": 11.0
+    }
+  ]
+}

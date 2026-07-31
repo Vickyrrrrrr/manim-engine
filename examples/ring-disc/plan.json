@@ -1,0 +1,100 @@
+{
+  "id": "ring-disc",
+  "title": "JEE Advanced 2018 — Ring vs Disc on an Incline",
+  "resolution": [1920, 1080],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray",
+    "green": "green",
+    "orange": "orange",
+    "red": "red"
+  },
+  "ledger": [
+    { "symbol": "theta", "meaning": "angle of incline", "rendered": "60°" },
+    { "symbol": "g", "meaning": "gravity (given)", "rendered": "10 m/s^2" },
+    { "symbol": "h", "meaning": "height of top of incline (ANSWER)", "rendered": "h = 3/4 = 0.75 m" },
+    { "symbol": "s", "meaning": "path length along incline", "rendered": "s = h/sin(theta)" },
+    { "symbol": "k", "meaning": "radius of gyration", "rendered": "ring k^2 = R^2; disc k^2 = R^2/2" },
+    { "symbol": "a_ring", "meaning": "ring acceleration", "rendered": "(g sin theta)/2 = 5√3/2 ≈ 4.33" },
+    { "symbol": "a_disc", "meaning": "disc acceleration", "rendered": "(2/3) g sin theta = 10√3/3 ≈ 5.77" },
+    { "symbol": "t_ring", "meaning": "ring travel time", "rendered": "sqrt(16h/3g)" },
+    { "symbol": "t_disc", "meaning": "disc travel time", "rendered": "sqrt(4h/g)" },
+    { "symbol": "dt", "meaning": "time difference (given)", "rendered": "(2−√3)/√10 s" },
+    { "symbol": "answer", "meaning": "height h", "rendered": "3/4 m" }
+  ],
+  "checks": [
+    { "seg": "title", "at": 3.0, "type": "density", "min_fraction": 0.004, "note": "title text on screen" },
+    { "seg": "race", "at": 10.6, "type": "centroid", "color": "blue", "expected": [919, 857], "tol": 12, "note": "disc resting at bottom endpoint (result showing)" },
+    { "seg": "race", "at": 10.6, "type": "count", "color": "yellow", "min_count": 400, "note": "ring still visible" },
+    { "seg": "answer", "at": 9.0, "type": "density", "min_fraction": 0.004, "note": "answer scene populated" }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        { "role": "heading", "text": "JEE ADVANCED 2018", "size": 64 },
+        { "role": "sub", "text": "Paper 1  ·  Physics  ·  Q9 (Numerical)", "size": 34 },
+        { "role": "sub", "text": "Rotational Motion — Ring vs Disc on an Incline", "size": 34 }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "question",
+      "kind": "text",
+      "blocks": [
+        { "text": "A ring and a disc are initially at rest, side by side,\nat the top of an inclined plane that makes an angle 60°\nwith the horizontal.", "run_time": 1.6, "pause": 0.8 },
+        { "text": "They start to roll without slipping at the same instant,\nalong the shortest path.", "run_time": 1.6, "pause": 0.8 },
+        { "text": "If the time difference between their reaching the ground is",
+          "run_time": 1.6, "pause": 1.2,
+          "with": [{ "kind": "math", "latex": "\\frac{2-\\sqrt{3}}{\\sqrt{10}}", "size": 38 }] },
+        { "text": "then the height of the top of the inclined plane, in metres,\nis  ______ .    (Take g = 10 m/s²)", "run_time": 1.6, "pause": 0.8 }
+      ],
+      "final_wait": 1.5,
+      "expected_duration": 11.1
+    },
+    {
+      "id": "race",
+      "kind": "custom",
+      "module": "race_scene.py",
+      "class": "RaceScene",
+      "expected_duration": 18.6
+    },
+    {
+      "id": "accel",
+      "kind": "custom",
+      "module": "accel_scene.py",
+      "class": "AccelScene",
+      "expected_duration": 16.6
+    },
+    {
+      "id": "kinematics",
+      "kind": "math",
+      "lines": [
+        { "latex": "s = \\frac{h}{\\sin\\theta}, \\qquad t = \\sqrt{\\frac{2s}{a}}", "run_time": 1.0, "pause_after": 1.0 },
+        { "latex": "t_{\\text{ring}} = \\sqrt{\\frac{16h}{3g}}", "color": "yellow", "run_time": 1.0 },
+        { "latex": "t_{\\text{disc}} = \\sqrt{\\frac{4h}{g}}", "color": "blue", "run_time": 1.0, "pause_after": 1.5,
+          "with": [{ "kind": "math", "latex": "\\left(\\sin^2 60^\\circ = \\frac{3}{4}\\right)" }] },
+        { "latex": "g = 10\\ \\text{m/s}^2 \\;\\Rightarrow\\; t_{\\text{ring}} - t_{\\text{disc}} = (2-\\sqrt{3})\\sqrt{\\frac{2h}{15}}", "run_time": 1.8, "pause_after": 2.0 }
+      ],
+      "line_buff": 0.6,
+      "top_buff": 1.0,
+      "final_wait": 0.0,
+      "expected_duration": 10.3
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "lines": [
+        { "latex": "(2-\\sqrt{3})\\sqrt{\\frac{2h}{15}} = \\frac{2-\\sqrt{3}}{\\sqrt{10}}" },
+        { "latex": "\\sqrt{\\frac{2h}{15}} = \\frac{1}{\\sqrt{10}} \\;\\Rightarrow\\; h = \\frac{3}{4}" }
+      ],
+      "answer": { "latex": "h = 0.75\\ \\text{m}", "color": "yellow" },
+      "takeaway": "The disc wins — less rotational inertia means faster translation.",
+      "expected_duration": 13.7
+    }
+  ]
+}
