@@ -1,0 +1,111 @@
+{
+  "id": "full-schemdraw-rf-circuit",
+  "title": "Complete 149.89 MHz RF Transmitter Circuit",
+  "resolution": [1920, 1080],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray"
+  },
+  "ledger": [
+    {
+      "symbol": "f_carrier",
+      "meaning": "Quartz Crystal Carrier Frequency",
+      "rendered": "149.89 MHz"
+    },
+    {
+      "symbol": "V_CC",
+      "meaning": "DC Input Supply Voltage Range",
+      "rendered": "6.0V - 15.0V DC"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        { "role": "heading", "text": "COMPLETE RF TRANSMITTER SCHEMATIC", "size": 52 },
+        { "role": "sub", "text": "VLM Reconstructed · Schemdraw OSS IEEE Schematic", "size": 30 }
+      ],
+      "expected_duration": 5.0
+    },
+    {
+      "id": "question",
+      "kind": "text",
+      "blocks": [
+        {
+          "text": "VLM Extraction: 8-pin OCS/7 Timer IC driving MPSH11 RF Transistor.\nFrequency locked by XTAL = 149.89 MHz quartz crystal resonator.\nPower supply filtered via L4/L5 (50µH) chokes from 6V-15V DC.",
+          "run_time": 2.0,
+          "pause": 1.0
+        }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "full_schematic",
+      "kind": "diagram",
+      "elements": [
+        {
+          "id": "ieee_rf_circuit",
+          "tool": "schemdraw",
+          "force_rebuild": true,
+          "scale": 1.8,
+          "code": "d = schemdraw.Drawing(show=False)\nd.config(unit=2.5, fontsize=12)\nd += (S1 := elm.Switch().right().label('S1'))\nd += (L4 := elm.Inductor().right().label('L4 (50uH)'))\nd += (R1 := elm.Resistor().down().label('R1 (10K)'))\nd += (R2 := elm.Resistor().down().label('R2 (53.6K)'))\nd += (R3 := elm.Potentiometer().down().label('R3 (20K)'))\nd += (C4 := elm.Capacitor().right().label('C4 (.01uF)'))\nd += (R4 := elm.Resistor().right().label('R4 (6.2K)'))\nd += (Q1 := elm.BjtNpn().right().label('Q1 (MPSH11)'))\nd += (R5 := elm.Resistor().at(Q1.base).down().label('R5 (3.3K)'))\nd += elm.Ground()\nd += (R6 := elm.Resistor().at(Q1.emitter).down().label('R6 (220)'))\nd += elm.Ground()\nd += (L2 := elm.Inductor().at(Q1.collector).up().label('L2 (0.06uH)'))\nd += (Ant := elm.Antenna().at(L2.end).up().label('RF Ant'))\nfig = d.draw(show=False)\nfig.save(out_png)",
+          "pos": [0, 0]
+        },
+        { "id": "caption", "type": "text", "pos": [0, -3.2], "text": "IEEE Standard Schematic Generated via Schemdraw OSS", "color": "yellow", "size": 24 }
+      ],
+      "motions": [
+        {
+          "run_time": 2.0,
+          "actions": [
+            { "id": "ieee_rf_circuit", "anim": "scale", "factor": 1.15 }
+          ]
+        }
+      ],
+      "expected_duration": 7.0
+    },
+    {
+      "id": "circuit_math",
+      "kind": "math",
+      "lines": [
+        {
+          "latex": "f_0 = 149.89\\ \\text{MHz} \\quad (\\text{VHF Quartz Carrier})",
+          "run_time": 1.5,
+          "pause_after": 0.8
+        },
+        {
+          "latex": "P_{\\text{out}} = \\frac{V_{\\text{CC}}^2}{2 Z_{\\text{ant}}} \\quad \\Rightarrow \\quad \\text{VHF Power Signal Radiation}",
+          "color": "yellow",
+          "run_time": 1.5,
+          "pause_after": 1.0
+        }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "lines": [
+        { "latex": "f_{\\text{carrier}} = 149.89\\ \\text{MHz}" }
+      ],
+      "answer": {
+        "latex": "\\text{VHF Transmitter Resonant Carrier}",
+        "color": "yellow"
+      },
+      "takeaway": "VLM extracted the full schematic circuit topology into an IEEE Schemdraw OSS animation vector.",
+      "expected_duration": 7.0
+    }
+  ],
+  "checks": [
+    {
+      "seg": "full_schematic",
+      "at": 3.0,
+      "type": "count",
+      "color": "yellow",
+      "min_count": 20
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "projectile-45",
+  "title": "Optimal Launch Angle for Maximum Range",
+  "resolution": [1920, 1080],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray"
+  },
+  "ledger": [
+    {
+      "symbol": "R(theta)",
+      "meaning": "Horizontal range as function of launch angle theta",
+      "rendered": "(v_0^2 sin(2theta))/g"
+    },
+    {
+      "symbol": "theta_max",
+      "meaning": "Launch angle for maximum horizontal range",
+      "rendered": "45 deg"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        { "role": "heading", "text": "PHYSICS DERIVATION", "size": 64 },
+        { "role": "sub", "text": "Optimal Launch Angle for Maximum Range", "size": 34 }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "question",
+      "kind": "text",
+      "blocks": [
+        {
+          "text": "A projectile is launched from ground level with speed v₀.\nFind the angle θ that maximizes horizontal range R.",
+          "run_time": 2.0,
+          "pause": 1.0
+        }
+      ],
+      "expected_duration": 5.0
+    },
+    {
+      "id": "simulation",
+      "kind": "custom",
+      "module": "projectile_scene.py",
+      "class": "ProjectileScene",
+      "expected_duration": 8.0
+    },
+    {
+      "id": "derivation",
+      "kind": "math",
+      "lines": [
+        {
+          "latex": "t_{\\text{flight}} = \\frac{2v_0 \\sin\\theta}{g}",
+          "run_time": 1.2,
+          "pause_after": 0.8
+        },
+        {
+          "latex": "R(\\theta) = v_0 \\cos\\theta \\cdot t_{\\text{flight}} = \\frac{v_0^2 \\sin(2\\theta)}{g}",
+          "color": "blue",
+          "run_time": 1.5,
+          "pause_after": 1.0
+        }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "lines": [
+        { "latex": "\\sin(2\\theta) = 1 \\;\\Rightarrow\\; 2\\theta = 90^\\circ" }
+      ],
+      "answer": {
+        "latex": "\\theta_{\\text{max}} = 45^\\circ",
+        "color": "yellow"
+      },
+      "takeaway": "At 45°, horizontal and vertical velocity components strike the optimal balance for maximum range.",
+      "expected_duration": 7.0
+    }
+  ],
+  "checks": [
+    {
+      "seg": "simulation",
+      "at": 6.5,
+      "type": "count",
+      "color": "yellow",
+      "min_count": 30
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "circuit-diagram",
+  "title": "Reconstructed Diagram: Circuit-Diagram.jpg",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        {
+          "role": "heading",
+          "text": "RECONSTRUCTED DIAGRAM: CIRCUIT-DIAGRAM.JPG"
+        },
+        {
+          "role": "sub",
+          "text": "Image-to-Vector Animation Reconstruction"
+        }
+      ],
+      "expected_duration": 5.0
+    },
+    {
+      "id": "reconstructed_diagram",
+      "kind": "diagram",
+      "elements": [
+        {
+          "id": "blue_component",
+          "type": "block",
+          "pos": [
+            -0.01,
+            2.8
+          ],
+          "size": [
+            1.4,
+            1.4
+          ],
+          "color": "blue",
+          "label": "IC Component"
+        }
+      ],
+      "expected_duration": 7.0
+    }
+  ],
+  "checks": [
+    {
+      "seg": "reconstructed_diagram",
+      "at": 1.0,
+      "type": "count",
+      "color": "blue",
+      "min_count": 10
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "chip-circuit",
+  "title": "Digital Logic & Analog Chip Design",
+  "resolution": [1920, 1080],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray"
+  },
+  "ledger": [
+    {
+      "symbol": "V_out",
+      "meaning": "Output voltage of NAND logic gate chip",
+      "rendered": "5.0 V (HIGH)"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        { "role": "heading", "text": "ANALOG & DIGITAL CHIP DESIGN", "size": 60 },
+        { "role": "sub", "text": "NAND Gate Microchip Signal Propagation", "size": 32 }
+      ],
+      "expected_duration": 5.0
+    },
+    {
+      "id": "question",
+      "kind": "text",
+      "blocks": [
+        {
+          "text": "An integrated logic chip contains an internal NAND gate.\nInputs V₁ = 5V (HIGH) and V₂ = 0V (LOW) enter Pins 1 & 2.\nDetermine the output signal V_out leaving Pin 8.",
+          "run_time": 2.0,
+          "pause": 1.0
+        }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "chip_diagram",
+      "kind": "diagram",
+      "elements": [
+        { "id": "ic_body", "type": "block", "pos": [0, 0], "size": [3.6, 4.2], "color": "gray", "label": "IC 7400 NAND" },
+        { "id": "pin1", "type": "line", "start": [-3.2, 1.2], "end": [-1.8, 1.2], "color": "red", "stroke_width": 5 },
+        { "id": "pin2", "type": "line", "start": [-3.2, -0.4], "end": [-1.8, -0.4], "color": "blue", "stroke_width": 5 },
+        { "id": "pin8", "type": "line", "start": [1.8, 0.4], "end": [3.2, 0.4], "color": "green", "stroke_width": 5 },
+        { "id": "v1_label", "type": "text", "pos": [-4.0, 1.2], "text": "V₁ = 5V", "color": "red", "size": 24 },
+        { "id": "v2_label", "type": "text", "pos": [-4.0, -0.4], "text": "V₂ = 0V", "color": "blue", "size": 24 },
+        { "id": "vout_label", "type": "text", "pos": [4.2, 0.4], "text": "V_out = ?", "color": "green", "size": 24 },
+        { "id": "sig1", "type": "circle", "pos": [-3.2, 1.2], "radius": 0.18, "color": "red", "label": "1" },
+        { "id": "sig2", "type": "circle", "pos": [-3.2, -0.4], "radius": 0.18, "color": "blue", "label": "0" },
+        { "id": "caption", "type": "text", "pos": [0, -2.8], "text": "Signal Pulse Propagation into IC Chip", "color": "yellow", "size": 26 }
+      ],
+      "motions": [
+        {
+          "run_time": 2.2,
+          "actions": [
+            { "id": "sig1", "anim": "shift", "vector": [1.4, 0, 0] },
+            { "id": "sig2", "anim": "shift", "vector": [1.4, 0, 0] }
+          ]
+        }
+      ],
+      "expected_duration": 7.0
+    },
+    {
+      "id": "logic_math",
+      "kind": "math",
+      "lines": [
+        {
+          "latex": "V_{\\text{out}} = \\overline{V_1 \\cdot V_2}",
+          "run_time": 1.2,
+          "pause_after": 0.8
+        },
+        {
+          "latex": "V_{\\text{out}} = \\overline{1 \\cdot 0} = \\overline{0} = 1 \\quad (5\\text{V})",
+          "color": "yellow",
+          "run_time": 1.5,
+          "pause_after": 1.0
+        }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "lines": [
+        { "latex": "V_{\\text{out}} = \\text{NAND}(5\\text{V}, 0\\text{V}) = 5\\text{V}" }
+      ],
+      "answer": {
+        "latex": "V_{\\text{out}} = 5.0\\ \\text{V}\\ \\text{(HIGH)}",
+        "color": "yellow"
+      },
+      "takeaway": "NAND logic chips output a HIGH voltage whenever at least one input signal is LOW.",
+      "expected_duration": 7.0
+    }
+  ],
+  "checks": [
+    {
+      "seg": "chip_diagram",
+      "at": 3.5,
+      "type": "count",
+      "color": "red",
+      "min_count": 50
+    }
+  ]
+}

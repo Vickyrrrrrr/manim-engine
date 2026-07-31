@@ -8,11 +8,25 @@ version = "0.1.0"
 description = "Minimal aesthetic CLI engine for verified Manim educational videos — plan.json in, verified MP4 out."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
+license = { text = "MIT" }
 dependencies = [
     "manim>=0.18",
     "numpy>=1.22.0",
     "imageio-ffmpeg>=0.4",
+    "schemdraw>=0.15",
+    "matplotlib>=3.5",
+    "graphviz>=0.20",
+    "rdkit>=2022.3.1",
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+all = [
+    "schemdraw>=0.15",
+    "matplotlib>=3.5",
+    "graphviz>=0.20",
+    "rdkit>=2022.3.1",
+    "cairosvg>=2.7.0",
 ]
 
 [project.scripts]
@@ -20,3 +34,6 @@ manim-engine = "engine.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["engine*"]
+
+[tool.setuptools.package-data]
+engine = ["AGENT.md", "*.md"]

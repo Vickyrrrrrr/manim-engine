@@ -2,7 +2,7 @@
 import json
 import os
 
-KINDS = {"title", "text", "math", "answer", "custom"}
+KINDS = {"title", "text", "math", "answer", "diagram", "custom"}
 CHECK_TYPES = {"density", "centroid", "count"}
 
 DEFAULTS = {
@@ -28,11 +28,11 @@ def _validate_segment(s: dict, index: int, plan: dict) -> None:
     """Validate segment structure according to its kind."""
     if not isinstance(s, dict):
         raise ValueError(f"segment [{index}] must be a JSON object")
-    
+
     seg_id = s.get("id")
     if not isinstance(seg_id, str) or not seg_id.strip():
         raise ValueError(f"segment [{index}] missing non-empty 'id'")
-    
+
     kind = s.get("kind")
     if kind not in KINDS:
         raise ValueError(f"segment '{seg_id}': unknown kind {kind!r} (expected one of {sorted(KINDS)})")
@@ -82,6 +82,11 @@ def _validate_segment(s: dict, index: int, plan: dict) -> None:
         ans = s.get("answer")
         if not isinstance(ans, dict) or "latex" not in ans:
             raise ValueError(f"segment '{seg_id}': answer segment requires 'answer' object with 'latex' string")
+
+    elif kind == "diagram":
+        elements = s.get("elements")
+        if elements is not None and not isinstance(elements, list):
+            raise ValueError(f"segment '{seg_id}': 'elements' must be an array if provided")
 
 
 def _validate_checks(checks: list, plan: dict) -> None:

@@ -1,0 +1,111 @@
+{
+  "id": "rf-transmitter-circuit",
+  "title": "RF Transmitter & Oscillator Circuit Analysis",
+  "resolution": [1920, 1080],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray"
+  },
+  "ledger": [
+    {
+      "symbol": "f_0",
+      "meaning": "Crystal oscillator carrier frequency",
+      "rendered": "149.89 MHz"
+    },
+    {
+      "symbol": "V_supply",
+      "meaning": "DC Input Voltage range",
+      "rendered": "6V to 15V DC"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        { "role": "heading", "text": "RF TRANSMITTER CIRCUIT ANALYSIS", "size": 56 },
+        { "role": "sub", "text": "Timer Modulator · RF Crystal Oscillator · Antenna Output", "size": 32 }
+      ],
+      "expected_duration": 5.0
+    },
+    {
+      "id": "question",
+      "kind": "text",
+      "blocks": [
+        {
+          "text": "An RF transmitter circuit consists of a timer oscillator driving an MPSH11 RF transistor.\nA crystal XTAL = 149.89 MHz sets the carrier frequency.\nFind carrier resonant frequency f₀ and tuned output response.",
+          "run_time": 2.0,
+          "pause": 1.0
+        }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "rf_diagram",
+      "kind": "diagram",
+      "elements": [
+        { "id": "timer_ic", "type": "block", "pos": [-4.2, 0.5], "size": [2.2, 3.0], "color": "blue", "label": "OCS/7 Timer" },
+        { "id": "transistor", "type": "circle", "pos": [1.0, 1.0], "radius": 0.8, "color": "yellow", "label": "Q1 MPSH11" },
+        { "id": "xtal", "type": "block", "pos": [1.0, -1.2], "size": [1.6, 0.8], "color": "green", "label": "XTAL 149.89MHz" },
+        { "id": "antenna", "type": "arrow", "start": [4.5, 1.0], "end": [4.5, 2.5], "color": "yellow", "label": "RF Ant" },
+        { "id": "rf_tank", "type": "block", "pos": [-1.2, 1.0], "size": [1.4, 2.0], "color": "gray", "label": "Tuned Tank" },
+        { "id": "sig_timer", "type": "circle", "pos": [-3.1, 0.5], "radius": 0.15, "color": "red", "label": "f_m" },
+        { "id": "rf_pulse", "type": "circle", "pos": [1.8, 1.0], "radius": 0.15, "color": "yellow", "label": "RF" },
+        { "id": "caption", "type": "text", "pos": [0, -2.8], "text": "Signal Flow: Timer Modulator ➔ Tank Filter ➔ Crystal RF Carrier", "color": "yellow", "size": 24 }
+      ],
+      "motions": [
+        {
+          "run_time": 2.2,
+          "actions": [
+            { "id": "sig_timer", "anim": "shift", "vector": [1.9, 0.5, 0] },
+            { "id": "rf_pulse", "anim": "shift", "vector": [2.7, 0.7, 0] }
+          ]
+        }
+      ],
+      "expected_duration": 7.0
+    },
+    {
+      "id": "frequency_math",
+      "kind": "math",
+      "lines": [
+        {
+          "latex": "f_0 = \\frac{1}{2\\pi \\sqrt{L_2 C_6}} = 149.89\\ \\text{MHz}",
+          "run_time": 1.5,
+          "pause_after": 0.8
+        },
+        {
+          "latex": "Z_{\\text{tank}} = \\frac{L_3}{C_2 R} \\quad \\Rightarrow \\quad \\text{Q-Factor} = \\frac{\\omega_0 L_3}{R}",
+          "color": "yellow",
+          "run_time": 1.5,
+          "pause_after": 1.0
+        }
+      ],
+      "expected_duration": 7.0
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "lines": [
+        { "latex": "f_{\\text{carrier}} = 149.89\\ \\text{MHz}" }
+      ],
+      "answer": {
+        "latex": "f_0 = 149.89\\ \\text{MHz}\\ \\text{(VHF Band)}",
+        "color": "yellow"
+      },
+      "takeaway": "Crystal XTAL stabilises the RF carrier frequency while the OCS/7 Timer modulates the signal envelope.",
+      "expected_duration": 7.0
+    }
+  ],
+  "checks": [
+    {
+      "seg": "rf_diagram",
+      "at": 3.2,
+      "type": "count",
+      "color": "yellow",
+      "min_count": 50
+    }
+  ]
+}

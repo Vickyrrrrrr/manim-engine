@@ -1,0 +1,92 @@
+{
+  "id": "real-circuit",
+  "title": "RLC Resonant Circuit Schematic",
+  "resolution": [1920, 1080],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray"
+  },
+  "ledger": [
+    {
+      "symbol": "f_r",
+      "meaning": "Resonant Frequency of RLC Series Circuit",
+      "rendered": "100.0 kHz"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        { "role": "heading", "text": "RLC RESONANT CIRCUIT SCHEMATIC", "size": 56 },
+        { "role": "sub", "text": "Native Electronic Symbols: Resistors, Capacitors & Ground", "size": 32 }
+      ],
+      "expected_duration": 5.0
+    },
+    {
+      "id": "schematic",
+      "kind": "diagram",
+      "elements": [
+        { "id": "wire_top", "type": "line", "start": [-3.5, 1.5], "end": [3.5, 1.5], "color": "white", "stroke_width": 4 },
+        { "id": "resistor1", "type": "resistor", "start": [-3.5, 1.5], "end": [-3.5, -1.0], "color": "yellow", "label": "R = 10\\Omega" },
+        { "id": "capacitor1", "type": "capacitor", "start": [0, 1.5], "end": [0, -1.0], "color": "blue", "label": "C = 100nF" },
+        { "id": "wire_bot", "type": "line", "start": [-3.5, -1.0], "end": [3.5, -1.0], "color": "white", "stroke_width": 4 },
+        { "id": "gnd", "type": "ground", "pos": [0, -1.0], "color": "green" },
+        { "id": "current_i", "type": "arrow", "start": [-3.0, 1.8], "end": [-1.0, 1.8], "color": "red", "label": "I(t)" },
+        { "id": "caption", "type": "text", "pos": [0, -2.8], "text": "AC Voltage Drive ➔ Series RLC Resonant Response", "color": "yellow", "size": 24 }
+      ],
+      "motions": [
+        {
+          "run_time": 2.0,
+          "actions": [
+            { "id": "current_i", "anim": "shift", "vector": [2.0, 0, 0] }
+          ]
+        }
+      ],
+      "expected_duration": 7.0
+    },
+    {
+      "id": "math",
+      "kind": "math",
+      "lines": [
+        {
+          "latex": "f_r = \\frac{1}{2\\pi \\sqrt{L C}}",
+          "run_time": 1.5,
+          "pause_after": 0.8
+        },
+        {
+          "latex": "Z = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2} = R \\quad \\text{at Resonance}",
+          "color": "yellow",
+          "run_time": 1.5,
+          "pause_after": 1.0
+        }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "lines": [
+        { "latex": "Z_{\\text{min}} = R = 10\\ \\Omega" }
+      ],
+      "answer": {
+        "latex": "f_r = 100.0\\ \\text{kHz}\\ \\text{(Peak Current Resonance)}",
+        "color": "yellow"
+      },
+      "takeaway": "At resonance, capacitive and inductive reactances cancel out, leaving pure resistance R.",
+      "expected_duration": 7.0
+    }
+  ],
+  "checks": [
+    {
+      "seg": "schematic",
+      "at": 3.0,
+      "type": "count",
+      "color": "white",
+      "min_count": 50
+    }
+  ]
+}

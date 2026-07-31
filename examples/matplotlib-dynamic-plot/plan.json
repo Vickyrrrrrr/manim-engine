@@ -1,0 +1,95 @@
+{
+  "id": "matplotlib-dynamic-plot",
+  "title": "Dynamic Waveform Signal Analysis",
+  "resolution": [1920, 1080],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray"
+  },
+  "ledger": [
+    {
+      "symbol": "f",
+      "meaning": "Signal frequency",
+      "rendered": "2.0 Hz"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        { "role": "heading", "text": "DYNAMIC WAVEFORM SIGNAL ANALYSIS", "size": 56 },
+        { "role": "sub", "text": "Automated Matplotlib & OSS Tool Pipeline Integration", "size": 32 }
+      ],
+      "expected_duration": 5.0
+    },
+    {
+      "id": "plot_diagram",
+      "kind": "diagram",
+      "elements": [
+        {
+          "id": "sine_waveform",
+          "tool": "matplotlib",
+          "expr": "np.sin(2 * np.pi * 2 * x) * np.exp(-0.3 * x)",
+          "xmin": 0,
+          "xmax": 5,
+          "color": "yellow",
+          "pos": [0, 0]
+        },
+        { "id": "caption", "type": "text", "pos": [0, -2.8], "text": "Damped Sinusoidal Oscillation V(t) = e^(-0.3t) sin(4\\pi t)", "color": "yellow", "size": 24 }
+      ],
+      "motions": [
+        {
+          "run_time": 2.0,
+          "actions": [
+            { "id": "sine_waveform", "anim": "scale", "factor": 1.2 }
+          ]
+        }
+      ],
+      "expected_duration": 7.0
+    },
+    {
+      "id": "math",
+      "kind": "math",
+      "lines": [
+        {
+          "latex": "V(t) = V_0 e^{-\\gamma t} \\sin(\\omega t)",
+          "run_time": 1.5,
+          "pause_after": 0.8
+        },
+        {
+          "latex": "\\gamma = 0.3\\ \\text{s}^{-1}, \\quad \\omega = 4\\pi\\ \\text{rad/s}",
+          "color": "yellow",
+          "run_time": 1.5,
+          "pause_after": 1.0
+        }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "lines": [
+        { "latex": "f_{\\text{osc}} = \\frac{\\omega}{2\\pi} = 2.0\\ \\text{Hz}" }
+      ],
+      "answer": {
+        "latex": "Q = \\frac{\\omega}{2\\gamma} = 20.94\\ \\text{(High Quality Factor)}",
+        "color": "yellow"
+      },
+      "takeaway": "Exponential envelope governs amplitude decay while frequency remains constant.",
+      "expected_duration": 7.0
+    }
+  ],
+  "checks": [
+    {
+      "seg": "plot_diagram",
+      "at": 3.0,
+      "type": "count",
+      "color": "yellow",
+      "min_count": 30
+    }
+  ]
+}

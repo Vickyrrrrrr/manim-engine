@@ -16,6 +16,7 @@ from engine.console import logger
 from engine import plan as plan_mod
 from engine import render as render_mod
 from engine import verify as verify_mod
+from engine import assets as assets_mod
 
 VERSION = "0.1.0"
 
@@ -120,7 +121,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
         p = plan_mod.load_plan(args.plan)
     except Exception as e:
         if args.json:
-            console.report({"ok": False, "tool": "manim-engine", "version": VERSION, "error": str(e)}, json_output=True)
+            console.report({"ok": False, "tool": "manim-engine", "version": VERSION, "error": str(e)}, True)
         else:
             logger.error(f"Invalid plan: {e}")
         return 1
@@ -146,6 +147,121 @@ def cmd_plan(args: argparse.Namespace) -> int:
     doc["ok"] = True
     console.report(doc, args.json)
     return 0
+
+
+def cmd_schema(args: argparse.Namespace) -> int:
+    """Output machine-readable JSON Schema for plan.json to guide AI agents."""
+    console.set_json_mode(True)
+    schema_doc = {
+        "tool": "manim-engine",
+        "version": VERSION,
+        "schema": {
+            "type": "object",
+            "required": ["id", "segments"],
+            "properties": {
+                "id": {"type": "string", "description": "Unique plan identifier"},
+                "title": {"type": "string", "description": "Human-readable video title"},
+                "resolution": {"type": "array", "items": {"type": "integer"}, "default": [1920, 1080]},
+                "fps": {"type": "integer", "default": 60},
+                "style": {
+                    "type": "object",
+                    "properties": {
+                        "heading": {"type": "string", "default": "yellow"},
+                        "accent": {"type": "string", "default": "blue"},
+                        "ink": {"type": "string", "default": "white"},
+                        "muted": {"type": "string", "default": "gray"}
+                    }
+                },
+                "segments": {
+                    "type": "array",
+                    "description": "Sequential video segments",
+                    "items": {
+                        "type": "object",
+                        "required": ["id", "kind"],
+                        "properties": {
+                            "id": {"type": "string"},
+                            "kind": {"type": "string", "enum": ["title", "text", "math", "answer", "diagram", "custom"]},
+                            "expected_duration": {"type": "number"},
+                            "lines": {"type": "array", "description": "For title/math/answer kinds"},
+                            "blocks": {"type": "array", "description": "For text kind"},
+                            "elements": {
+                                "type": "array",
+                                "description": "For diagram kind: visual elements (block, circle, arrow, line, text, svg)",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {"type": "string"},
+                                        "type": {"type": "string", "enum": ["block", "circle", "arrow", "line", "text", "svg"]},
+                                        "tool": {"type": "string", "description": "Dynamic OSS tool: schemdraw, matplotlib, graphviz, tikz"},
+                                        "code": {"type": "string", "description": "Python or tool code string"},
+                                        "pos": {"type": "array", "items": {"type": "number"}},
+                                        "size": {"type": "array", "items": {"type": "number"}},
+                                        "color": {"type": "string"},
+                                        "label": {"type": "string"}
+                                    }
+                                }
+                            },
+                            "motions": {
+                                "type": "array",
+                                "description": "For diagram kind: dynamic simulation motion steps",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "run_time": {"type": "number"},
+                                        "actions": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {"type": "string"},
+                                                    "anim": {"type": "string", "enum": ["shift", "rotate", "scale", "fade_out"]},
+                                                    "vector": {"type": "array"},
+                                                    "angle": {"type": "number"}
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "checks": {
+                    "type": "array",
+                    "description": "Frame verification checks evaluated post-build",
+                    "items": {
+                        "type": "object",
+                        "required": ["type", "at"],
+                        "properties": {
+                            "seg": {"type": "string"},
+                            "at": {"type": "number"},
+                            "type": {"type": "string", "enum": ["density", "centroid", "count"]},
+                            "color": {"type": "string"},
+                            "min_count": {"type": "number"},
+                            "expected": {"type": "array", "items": {"type": "number"}}
+                        }
+                    }
+                }
+            }
+        }
+    }
+    console.report(schema_doc, True)
+    return 0
+
+
+def cmd_docs(args: argparse.Namespace) -> int:
+    """Print the comprehensive AGENT.md documentation guide to stdout."""
+    agent_md_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "AGENT.md")
+    if not os.path.isfile(agent_md_path):
+        agent_md_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "AGENT.md")
+
+    if os.path.isfile(agent_md_path):
+        with open(agent_md_path, "r", encoding="utf-8") as f:
+            sys.stdout.write(f.read())
+        return 0
+    else:
+        logger.error("AGENT.md documentation file not found.")
+        return 1
 
 
 def cmd_new(args: argparse.Namespace) -> int:
@@ -220,12 +336,14 @@ def cmd_build(args: argparse.Namespace) -> int:
         p = plan_mod.load_plan(args.plan)
     except Exception as e:
         if args.json:
-            console.report({"ok": False, "tool": "manim-engine", "version": VERSION, "error": str(e)}, json_output=True)
+            console.report({"ok": False, "tool": "manim-engine", "version": VERSION, "error": str(e)}, True)
         else:
             logger.error(f"Invalid plan: {e}")
         return 1
 
     plan_dir = os.path.dirname(os.path.abspath(args.plan))
+    p = assets_mod.preprocess_plan_assets(p, plan_dir)
+
     work = os.path.abspath(args.work or os.path.join(plan_dir, ".engine"))
     media_root = os.path.join(work, "media")
     gen_dir = os.path.join(work, "generated")
@@ -240,31 +358,22 @@ def cmd_build(args: argparse.Namespace) -> int:
         w, h = p["resolution"]
         fps = p["fps"]
 
-    seg_results = []
-    all_ok = True
-
     if not args.json:
         mode_label = "DRAFT (960x540@15fps)" if args.draft else f"FULL ({w}x{h}@{fps}fps)"
         console.banner("VIDEO BUILD PIPELINE", f"Plan: {p['id']} [{mode_label}]")
 
-    for i, seg in enumerate(p["segments"], 1):
-        try:
-            seg_py, class_name = render_mod.generate_segment(seg, gen_dir, plan_dir)
-            res = render_mod.render_segment(
-                seg_py, class_name, os.path.join(media_root, seg["id"]), w, h, fps
-            )
-        except Exception as e:
-            res = {"ok": False, "error": str(e)}
+    seg_results = render_mod.render_segments_parallel(
+        p["segments"], gen_dir, plan_dir, media_root, w, h, fps, jobs=args.jobs
+    )
 
-        if res["ok"]:
-            if not args.json:
-                logger.info(f"[{i}/{len(p['segments'])}] {seg['kind']:<8} {seg['id']:<14} — {res['duration']:.1f}s")
-        else:
-            all_ok = False
-            if not args.json:
-                logger.error(f"[{i}/{len(p['segments'])}] {seg['kind']:<8} {seg['id']:<14} — {res.get('error', 'render failed')}")
+    all_ok = all(r.get("ok", False) for r in seg_results)
 
-        seg_results.append({"id": seg["id"], "kind": seg["kind"], **res})
+    if not args.json:
+        for i, r in enumerate(seg_results, 1):
+            if r.get("ok"):
+                logger.info(f"[{i}/{len(p['segments'])}] {r['kind']:<8} {r['id']:<14} — {r['duration']:.1f}s")
+            else:
+                logger.error(f"[{i}/{len(p['segments'])}] {r['kind']:<8} {r['id']:<14} — {r.get('error', 'render failed')}")
 
     if not all_ok:
         doc = {
@@ -351,7 +460,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
         p = plan_mod.load_plan(args.plan)
     except Exception as e:
         if args.json:
-            console.report({"ok": False, "tool": "manim-engine", "version": VERSION, "error": str(e)}, json_output=True)
+            console.report({"ok": False, "tool": "manim-engine", "version": VERSION, "error": str(e)}, True)
         else:
             logger.error(f"Invalid plan: {e}")
         return 1
@@ -359,7 +468,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
     if not os.path.isfile(args.video):
         err = f"Video file not found: '{args.video}'"
         if args.json:
-            console.report({"ok": False, "tool": "manim-engine", "version": VERSION, "error": err}, json_output=True)
+            console.report({"ok": False, "tool": "manim-engine", "version": VERSION, "error": err}, True)
         else:
             logger.error(err)
         return 1
@@ -417,7 +526,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
 def main():
     ap = argparse.ArgumentParser(
         prog="manim-engine",
-        description="Minimal aesthetic CLI engine for verified Manim educational videos."
+        description="Minimal aesthetic CLI engine for verified Manim educational videos. AI agents can run 'manim-engine docs' or 'manim-engine schema'."
     )
     ap.add_argument("--json", action="store_true", help="output machine-readable JSON object to stdout")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -430,6 +539,12 @@ def main():
     d.add_argument("plan", help="path to plan.json")
     d.set_defaults(fn=cmd_plan)
 
+    d = sub.add_parser("schema", help="output machine-readable plan JSON schema for AI agents")
+    d.set_defaults(fn=cmd_schema)
+
+    d = sub.add_parser("docs", help="print the comprehensive AI Agent documentation guide")
+    d.set_defaults(fn=cmd_docs)
+
     d = sub.add_parser("new", help="create a plan skeleton JSON file")
     d.add_argument("out", help="output plan JSON file path")
     d.set_defaults(fn=cmd_new)
@@ -439,6 +554,7 @@ def main():
     d.add_argument("-o", "--out", help="output MP4 file path")
     d.add_argument("--work", help="work directory for media (default: <plan_dir>/.engine)")
     d.add_argument("--draft", action="store_true", help="half resolution & 15 fps for fast iteration")
+    d.add_argument("-j", "--jobs", type=int, default=None, help="number of parallel render jobs (default: auto CPU cores)")
     d.add_argument("--no-checks", action="store_true", help="skip frame verification checks")
     d.set_defaults(fn=cmd_build)
 

@@ -1,0 +1,144 @@
+{
+  "id": "circuit-diagram",
+  "title": "CV Reconstructed Diagram: Circuit-Diagram.jpg",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        {
+          "role": "heading",
+          "text": "CV RECONSTRUCTED DIAGRAM: CIRCUIT-DIAGRAM.JPG"
+        },
+        {
+          "role": "sub",
+          "text": "CV & OCR Physics Diagram Reconstruction"
+        }
+      ],
+      "expected_duration": 5.0
+    },
+    {
+      "id": "reconstructed_diagram",
+      "kind": "diagram",
+      "elements": [
+        {
+          "id": "cv_wire_154",
+          "type": "line",
+          "start": [
+            -2.3,
+            0.56
+          ],
+          "end": [
+            -1.76,
+            0.56
+          ],
+          "color": "white",
+          "stroke_width": 4
+        },
+        {
+          "id": "cv_wire_158",
+          "type": "line",
+          "start": [
+            3.81,
+            0.82
+          ],
+          "end": [
+            4.06,
+            0.82
+          ],
+          "color": "white",
+          "stroke_width": 4
+        },
+        {
+          "id": "cv_wire_162",
+          "type": "line",
+          "start": [
+            3.55,
+            0.82
+          ],
+          "end": [
+            3.79,
+            0.82
+          ],
+          "color": "white",
+          "stroke_width": 4
+        },
+        {
+          "id": "cv_wire_220",
+          "type": "line",
+          "start": [
+            -4.24,
+            0.45
+          ],
+          "end": [
+            -2.8,
+            0.45
+          ],
+          "color": "white",
+          "stroke_width": 4
+        },
+        {
+          "id": "cv_box_222",
+          "type": "block",
+          "pos": [
+            -3.65,
+            1.14
+          ],
+          "size": [
+            0.8,
+            0.87
+          ],
+          "color": "blue"
+        },
+        {
+          "id": "cv_wire_226",
+          "type": "line",
+          "start": [
+            -3.85,
+            1.05
+          ],
+          "end": [
+            -3.37,
+            1.05
+          ],
+          "color": "white",
+          "stroke_width": 4
+        },
+        {
+          "id": "cv_wire_240",
+          "type": "line",
+          "start": [
+            -5.75,
+            1.85
+          ],
+          "end": [
+            5.75,
+            1.85
+          ],
+          "color": "white",
+          "stroke_width": 4
+        }
+      ],
+      "expected_duration": 7.0
+    }
+  ],
+  "checks": [
+    {
+      "seg": "reconstructed_diagram",
+      "at": 1.0,
+      "type": "density",
+      "min_fraction": 0.001
+    }
+  ]
+}

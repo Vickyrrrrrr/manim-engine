@@ -1,0 +1,120 @@
+{
+  "id": "jee-2016-rod",
+  "title": "JEE Advanced 2016 — Rotating Rod with Sliding Rings",
+  "resolution": [1920, 1080],
+  "fps": 60,
+  "style": {
+    "heading": "yellow",
+    "accent": "blue",
+    "ink": "white",
+    "muted": "gray"
+  },
+  "ledger": [
+    {
+      "symbol": "I_i",
+      "meaning": "Initial moment of inertia with rings at r = L/4",
+      "rendered": "ML^2/12 + m L^2/8 = (5/24) m L^2"
+    },
+    {
+      "symbol": "I_f",
+      "meaning": "Final moment of inertia as rings leave at r = L/2",
+      "rendered": "ML^2/12 + m L^2/2 = (7/12) m L^2"
+    },
+    {
+      "symbol": "omega_final",
+      "meaning": "Final angular velocity of system",
+      "rendered": "(5/14) omega"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "kind": "title",
+      "lines": [
+        { "role": "heading", "text": "JEE ADVANCED 2016", "size": 64 },
+        { "role": "sub", "text": "Paper 1 · Physics · Rotational Conservation of Angular Momentum", "size": 32 }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "question",
+      "kind": "text",
+      "blocks": [
+        {
+          "text": "A horizontal rod of mass M and length L rotates with angular velocity ω.\nTwo rings of mass m = M at distance L/4 slide out to the ends L/2.\nFind the final angular velocity ω' as rings leave the rod.",
+          "run_time": 2.0,
+          "pause": 1.0
+        }
+      ],
+      "expected_duration": 6.0
+    },
+    {
+      "id": "diagram_setup",
+      "kind": "diagram",
+      "elements": [
+        { "id": "rod", "type": "line", "start": [-3.5, 0], "end": [3.5, 0], "color": "white", "stroke_width": 6 },
+        { "id": "pivot", "type": "circle", "pos": [0, 0], "radius": 0.15, "color": "yellow", "label": "O" },
+        { "id": "ring1", "type": "circle", "pos": [-0.875, 0], "radius": 0.35, "color": "blue", "label": "m" },
+        { "id": "ring2", "type": "circle", "pos": [0.875, 0], "radius": 0.35, "color": "blue", "label": "m" },
+        { "id": "omega_arrow", "type": "arrow", "start": [0, 0.8], "end": [0.8, 1.2], "color": "yellow", "label": "\\omega" },
+        { "id": "caption", "type": "text", "pos": [0, -2.0], "text": "Rings slide outward: r = L/4 ➔ r = L/2", "color": "gray" }
+      ],
+      "motions": [
+        {
+          "run_time": 2.5,
+          "actions": [
+            { "id": "ring1", "anim": "shift", "vector": [-1.75, 0, 0] },
+            { "id": "ring2", "anim": "shift", "vector": [1.75, 0, 0] },
+            { "id": "rod", "anim": "rotate", "angle": 3.14159 }
+          ]
+        }
+      ],
+      "expected_duration": 7.0
+    },
+    {
+      "id": "momentum_conservation",
+      "kind": "math",
+      "lines": [
+        {
+          "latex": "L_i = L_f \\;\\Rightarrow\\; I_i \\omega = I_f \\omega'",
+          "run_time": 1.2,
+          "pause_after": 0.8
+        },
+        {
+          "latex": "I_i = \\frac{M L^2}{12} + 2m\\left(\\frac{L}{4}\\right)^2 = \\frac{5}{24} m L^2",
+          "run_time": 1.5,
+          "pause_after": 0.8
+        },
+        {
+          "latex": "I_f = \\frac{M L^2}{12} + 2m\\left(\\frac{L}{2}\\right)^2 = \\frac{7}{12} m L^2",
+          "color": "blue",
+          "run_time": 1.5,
+          "pause_after": 1.0
+        }
+      ],
+      "expected_duration": 7.0
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "lines": [
+        { "latex": "\\omega' = \\frac{I_i}{I_f}\\omega = \\frac{5/24}{7/12}\\omega" }
+      ],
+      "answer": {
+        "latex": "\\omega' = \\frac{5}{14}\\omega \\approx 0.357\\omega",
+        "color": "yellow"
+      },
+      "takeaway": "Angular momentum is conserved because net external torque on the system about the vertical axis is zero.",
+      "expected_duration": 7.0
+    }
+  ],
+  "checks": [
+    {
+      "seg": "diagram_setup",
+      "at": 3.0,
+      "type": "count",
+      "color": "blue",
+      "min_count": 50
+    }
+  ]
+}
